@@ -31,7 +31,7 @@ class Livro(models.Model):
         verbose_name = 'livro'
         verbose_name_plural = 'livros'
     
-    def _str_(self):
+    def __str__(self):
         return self.titulo
     
     def get_absolute_url(self):

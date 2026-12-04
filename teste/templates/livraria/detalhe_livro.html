@@ -1,0 +1,49 @@
+{% extends 'livraria/base.html' %}
+
+{% block title %}{{ livro.titulo }} | Livraria Ria{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row g-5 align-items-center">
+        
+        <!-- Coluna da Capa -->
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 overflow-hidden" style="height: 400px; background-color: #f8f9fa;">
+                {% if livro.imagem %}
+                    <img src="{{ livro.imagem }}" alt="{{ livro.titulo }}" class="w-100 h-100 object-fit-cover">
+                {% else %}
+                    <div class="w-100 h-100 d-flex align-items-center justify-content-center">
+                        <span class="display-1 text-muted">📖</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Coluna das Informações -->
+        <div class="col-md-7">
+            <h1 class="fw-bold text-dark mb-2">{{ livro.titulo }}</h1>
+            <p class="text-muted fs-5 mb-4">Autor: <span class="text-dark fw-semibold">{{ livro.autor }}</span></p>
+
+            <div class="mb-4">
+                <span class="fw-bold text-primary display-6">
+                    {% if livro.valor %}
+                        R$ {{ livro.valor|floatformat:2 }}
+                    {% else %}
+                        R$ 0,00
+                    {% endif %}
+                </span>
+            </div>
+
+            <h5 class="fw-bold text-dark">Descrição da Obra</h5>
+            <p class="text-secondary lh-lg mb-4">{{ livro.desc|default:"Nenhuma descrição informada para este livro." }}</p>
+
+            <!-- Botões de Ação -->
+            <div class="d-flex gap-3">
+                <a href="{% url 'livraria:lista' %}" class="btn btn-outline-secondary px-4">Voltar ao Acervo</a>
+                <a href="#" class="btn btn-primary px-4">Comprar Agora</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
